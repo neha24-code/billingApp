@@ -3,8 +3,7 @@
 A small Windows desktop app for GST billing and simple record keeping. It works offline,
 needs no login, and keeps everything in one file.
 
-**User manual:** open [docs/index.html](docs/index.html) in your browser. It is an interactive guide
-with the install steps and a clickable tour of every screen.
+**User manual and video guide:** kept on the owner's PC in the `docs` folder (not uploaded to GitHub).
 
 ## Start it
 

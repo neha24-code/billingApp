@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>How Tally Works</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1800px;height:950px;background:#f7f8fb;font-family:"Segoe UI",Arial,sans-serif;color:#1f2933;padding:36px 44px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.3px}
+  .sub{font-size:17px;color:#5b6675;margin-top:6px}
+  .flow{display:grid;grid-template-columns:1fr 56px 1fr 56px 1.05fr 56px 1.15fr;margin-top:30px;align-items:stretch}
+  .col{border-radius:14px;padding:18px 18px 16px;border:2px solid;display:flex;flex-direction:column;gap:10px}
+  .step{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+  .ttl{font-size:22px;font-weight:700;margin-top:-4px}
+  .desc{font-size:14px;color:#4a5563;line-height:1.4}
+  .card{background:#fff;border-radius:9px;padding:10px 12px;border:1px solid #dfe3ea;font-size:15px;line-height:1.35}
+  .card b{display:block;font-size:15.5px;margin-bottom:2px}
+  .card span{color:#5b6675;font-size:13.5px}
+  .c1{border-color:#3b82f6;background:#eef4ff}.c1 .step{color:#2563eb}
+  .c2{border-color:#10b981;background:#ecfaf4}.c2 .step{color:#059669}
+  .c3{border-color:#f59e0b;background:#fff6e6}.c3 .step{color:#d97706}
+  .c4{border-color:#8b5cf6;background:#f4f0ff}.c4 .step{color:#7c3aed}
+  .arrow{display:flex;align-items:center;justify-content:center}
+  .engine{background:#fff;border:2px dashed #f59e0b;border-radius:10px;padding:12px;text-align:center;font-size:15px;line-height:1.45}
+  .engine .eq{font-size:17px;font-weight:700;color:#b45309;margin:4px 0}
+  .bottom{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px;background:#1f2933;border-radius:14px;padding:16px 18px}
+  .bottom .h{grid-column:1/-1;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+  .pill{background:#2d3a48;border-radius:9px;padding:10px 12px;color:#fff;font-size:15px;font-weight:600}
+  .pill span{display:block;font-weight:400;color:#aab6c4;font-size:13px;margin-top:2px}
+  .loop{margin-top:14px;font-size:14.5px;color:#4a5563;text-align:center}
+  .loop b{color:#1f2933}
+</style></head><body>
+<h1>How Tally (TallyPrime) Works</h1>
+<div class="sub">Business accounting, inventory &amp; compliance software: record each transaction once, and every book, report and tax return updates automatically.</div>
+
+<div class="flow">
+  <div class="col c1">
+    <div class="step">Step 1 · Set up</div>
+    <div class="ttl">Company &amp; Masters</div>
+    <div class="desc">One-time configuration of who/what you deal with.</div>
+    <div class="card"><b>Create Company</b><span>Name, financial year, currency, GSTIN</span></div>
+    <div class="card"><b>Groups &amp; Ledgers</b><span>Customers, suppliers, bank, cash, expenses, income, capital</span></div>
+    <div class="card"><b>Stock Items</b><span>Units, stock groups, godowns, batches, price lists</span></div>
+    <div class="card"><b>Tax &amp; Payroll setup</b><span>GST rates, TDS/TCS, employees, pay heads</span></div>
+    <div class="card"><b>Cost Centres / Budgets</b><span>Track by department, project, branch</span></div>
+  </div>
+
+  <div class="arrow"><svg width="52" height="40"><path d="M4 20H40" stroke="#94a3b8" stroke-width="4"/><path d="M36 9L50 20L36 31Z" fill="#94a3b8"/></svg></div>
+
+  <div class="col c2">
+    <div class="step">Step 2 · Record</div>
+    <div class="ttl">Voucher Entry</div>
+    <div class="desc">Every daily transaction is entered as a voucher.</div>
+    <div class="card"><b>Sales / Purchase</b><span>Invoices with items, GST, e-invoice &amp; e-way bill</span></div>
+    <div class="card"><b>Receipt / Payment</b><span>Money in from customers, money out to vendors</span></div>
+    <div class="card"><b>Contra / Journal</b><span>Cash↔bank transfers, adjustments, depreciation</span></div>
+    <div class="card"><b>Credit / Debit Notes</b><span>Sales &amp; purchase returns</span></div>
+    <div class="card"><b>Inventory vouchers</b><span>Orders, delivery/receipt notes, stock journal</span></div>
+  </div>
+
+  <div class="arrow"><svg width="52" height="40"><path d="M4 20H40" stroke="#94a3b8" stroke-width="4"/><path d="M36 9L50 20L36 31Z" fill="#94a3b8"/></svg></div>
+
+  <div class="col c3">
+    <div class="step">Step 3 · Process (automatic)</div>
+    <div class="ttl">Tally Engine</div>
+    <div class="desc">Posts each voucher instantly — no separate "closing" or "posting" run.</div>
+    <div class="engine">Double-entry bookkeeping<div class="eq">Every Debit = Credit</div>Each voucher hits ≥ 2 ledgers</div>
+    <div class="card"><b>Updates in real time</b><span>Day Book, ledgers, cash &amp; bank books, party balances</span></div>
+    <div class="card"><b>Inventory valuation</b><span>Stock quantity &amp; value (FIFO, avg. cost, etc.)</span></div>
+    <div class="card"><b>Tax computation</b><span>GST input/output, TDS liability calculated per entry</span></div>
+    <div class="card"><b>Bill-wise tracking</b><span>Outstanding receivables/payables &amp; ageing</span></div>
+  </div>
+
+  <div class="arrow"><svg width="52" height="40"><path d="M4 20H40" stroke="#94a3b8" stroke-width="4"/><path d="M36 9L50 20L36 31Z" fill="#94a3b8"/></svg></div>
+
+  <div class="col c4">
+    <div class="step">Step 4 · Output</div>
+    <div class="ttl">Reports &amp; Compliance</div>
+    <div class="desc">Ready instantly; drill down from any total to the original voucher.</div>
+    <div class="card"><b>Financial statements</b><span>Balance Sheet, Profit &amp; Loss, Trial Balance, Cash/Funds Flow</span></div>
+    <div class="card"><b>Inventory reports</b><span>Stock Summary, movement analysis, reorder levels, ageing</span></div>
+    <div class="card"><b>Statutory returns</b><span>GSTR-1, GSTR-3B, reconciliation with GST portal, TDS returns</span></div>
+    <div class="card"><b>MIS &amp; analysis</b><span>Ratio analysis, receivables/payables, cost-centre &amp; budget vs actual</span></div>
+    <div class="card"><b>Payroll outputs</b><span>Payslips, PF/ESI/PT reports</span></div>
+  </div>
+</div>
+
+<div class="loop">Decision loop: <b>reports → management decisions → new transactions</b> recorded back in Step 2</div>
+
+<div class="bottom">
+  <div class="h">Platform features that support every step</div>
+  <div class="pill">Banking<span>Bank reconciliation, cheque printing, e-payments</span></div>
+  <div class="pill">Multi-user &amp; Remote<span>LAN access, Tally on cloud / browser access</span></div>
+  <div class="pill">Security &amp; Audit<span>User roles, passwords, Edit Log (audit trail)</span></div>
+  <div class="pill">Data Exchange<span>Export to Excel / PDF, import, email, API (XML/JSON)</span></div>
+  <div class="pill">Backup &amp; Restore<span>Data safety, year-end split &amp; carry-forward</span></div>
+  <div class="pill">Customisation<span>TDL add-ons for custom fields, reports, invoice formats</span></div>
+</div>
+</body></html>

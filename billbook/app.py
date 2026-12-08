@@ -710,19 +710,22 @@ class InvoicesPage(Page):
         for s in ("All", "Unpaid", "Partial", "Paid", "Outstanding"):
             ttk.Radiobutton(seg, text=s, value=s, variable=self.status_v, style="Seg.Toolbutton",
                             command=self.refresh).pack(side="left")
-        ttk.Button(bar, text="CSV", command=self.export).pack(side="right", anchor="s")
-        ttk.Button(bar, text="All as PDFs", command=self.export_pdfs).pack(
-            side="right", anchor="s", padx=(8, 4))
-        ttk.Button(bar, text="Export Excel", style="Accent.TButton",
-                   command=self.export_excel).pack(side="right", anchor="s", padx=(8, 0))
-        ttk.Button(bar, text="Show", command=self.refresh).pack(side="right", anchor="s", padx=8)
+        ttk.Button(bar, text="Show", command=self.refresh).pack(side="left", anchor="s", padx=(10, 0))
+
+        tools = ttk.Frame(self)
+        tools.pack(fill="x", pady=(0, 12))
+        ttk.Label(tools, text="Download the invoices listed below:", style="Muted.TLabel").pack(
+            side="left", padx=(0, 10))
+        ttk.Button(tools, text="Export Excel", style="Accent.TButton",
+                   command=self.export_excel).pack(side="left")
+        ttk.Button(tools, text="All as PDFs", command=self.export_pdfs).pack(side="left", padx=8)
+        ttk.Button(tools, text="CSV", command=self.export).pack(side="left")
 
         # action bar (packed before the table so it stays at the bottom)
         act = tk.Frame(self, bg=t["bar"])
         act.pack(side="bottom", fill="x", pady=(12, 0))
         self.sel_lbl = tk.Label(act, text="Select an invoice", bg=t["bar"], fg=t["bar_fg"],
-                                font=(FONT, 10))
-        self.sel_lbl.pack(side="left", padx=16, pady=10)
+                                font=(FONT, 10), anchor="w")
         for text, cmd, primary, danger in (("Delete", self.delete, False, True),
                                            ("Payments", self.history, False, False),
                                            ("Edit", self.edit, False, False),
@@ -731,12 +734,14 @@ class InvoicesPage(Page):
                                            ("View / print", self.view, False, False),
                                            ("Record payment", self.pay, True, False)):
             tk.Button(act, text=text, command=cmd, relief="flat", bd=0, cursor="hand2",
-                      font=(FONT, 10, "bold" if primary else "normal"), padx=14, pady=6,
+                      font=(FONT, 10, "bold" if primary else "normal"), padx=11, pady=6,
                       bg=t["accent_soft"] if primary else t["bar"],
                       fg=t["text"] if primary else (t["danger"] if danger else t["bar_fg"]),
                       activebackground=t["accent"], activeforeground=t["accent_fg"],
                       highlightthickness=1, highlightbackground=t["muted"]).pack(
-                side="right", padx=(0, 8), pady=8)
+                side="right", padx=(0, 6), pady=8)
+        # packed after the buttons so it is the part that shrinks on a narrow window
+        self.sel_lbl.pack(side="left", padx=16, pady=10, fill="x", expand=True)
 
         table = card(self, t)
         table.pack(fill="both", expand=True)
@@ -786,7 +791,7 @@ class InvoicesPage(Page):
             self.sel_lbl.config(text="Select an invoice")
             return
         vals = self.tree.item(str(iid), "values")
-        self.sel_lbl.config(text=f"Selected:  {vals[0]}  ·  {vals[2]}  ·  balance ₹ {vals[7]}")
+        self.sel_lbl.config(text=f"{vals[0]}  ·  {vals[2]}  ·  due ₹ {vals[7]}")
 
     def _need(self):
         iid = selected_id(self.tree)
@@ -1088,9 +1093,12 @@ class MasterPage(Page):
             b.pack(fill="x", padx=18, pady=4)
         btns = ttk.Frame(form, style="Card.TFrame")
         btns.pack(fill="x", padx=18, pady=(14, 0))
-        ttk.Button(btns, text="Save", style="Accent.TButton", command=self.save).pack(side="left")
-        ttk.Button(btns, text="New", command=self.new).pack(side="left", padx=8)
-        ttk.Button(btns, text="Delete", command=self.delete).pack(side="right")
+        for col, (text, cmd, style) in enumerate((("Save", self.save, "Accent.TButton"),
+                                                  ("New", self.new, "TButton"),
+                                                  ("Delete", self.delete, "TButton"))):
+            btns.columnconfigure(col, weight=1, uniform="b")  # three equal buttons that always fit
+            ttk.Button(btns, text=text, style=style, command=cmd, width=1).grid(
+                row=0, column=col, sticky="ew", padx=(0 if col == 0 else 6, 0))
         self.extra_buttons(form)
 
         table = card(self, t)
@@ -1437,7 +1445,7 @@ class SettingsPage(Page):
         ttk.Label(data, text=str(self.db.path), style="CardMuted.TLabel", wraplength=310).pack(
             anchor="w", padx=18)
         ttk.Button(data, text="Back up now", command=app.backup).pack(fill="x", padx=18, pady=(12, 0))
-        ttk.Button(data, text="Open saved invoice PDFs", command=app.open_saved_invoices).pack(
+        ttk.Button(data, text="Invoice PDFs folder", command=app.open_saved_invoices).pack(
             fill="x", padx=18, pady=(8, 0))
         ttk.Button(data, text="Open data folder", command=lambda: os.startfile(data_dir())).pack(
             fill="x", padx=18, pady=(8, 16))

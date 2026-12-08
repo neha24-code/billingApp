@@ -3,6 +3,9 @@
 A small Windows desktop app for GST billing and simple record keeping. It works offline,
 needs no login, and keeps everything in one file.
 
+**User manual:** open [docs/index.html](docs/index.html) in your browser. It is an interactive guide
+with the install steps and a clickable tour of every screen.
+
 ## Start it
 
 **From the desktop icon:** double-click **BillBook** on your desktop, or find it in the Start
@@ -40,7 +43,7 @@ the bottom of the side menu or in Settings.
 
 `Documents\BillBook\billbook.db` holds every invoice, customer, item, payment and expense.
 Each time you save an invoice, a PDF copy is also filed in `Documents\BillBook\Invoices\<year-month>`
-(**Settings → Open saved invoice PDFs**). Printed pages go to `Documents\BillBook\prints`.
+(**Settings → Invoice PDFs folder**). Printed pages go to `Documents\BillBook\prints`.
 
 Use **Settings → Back up now** regularly and keep the copy somewhere else (USB / cloud drive).
 To restore, close the app and copy a backup over `billbook.db`.

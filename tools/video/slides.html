@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BillBook video slide</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#12302E;font-family:"Segoe UI",Inter,sans-serif;color:#EAF3F1}
+.side{position:absolute;left:70px;top:70px;width:520px}
+.brand{display:flex;align-items:center;gap:16px;font:700 30px "Segoe UI",sans-serif}
+.brand img{width:64px;height:64px}
+.chip{display:inline-block;margin-top:70px;background:#C98A1B;color:#1B1305;font:700 26px "Segoe UI",sans-serif;padding:10px 22px;border-radius:999px}
+.road{margin-top:40px;display:grid;gap:6px}
+.road div{font:500 26px "Segoe UI",sans-serif;color:#7FA29D;padding:3px 0 3px 22px;border-left:5px solid #24504C}
+.road div.on{color:#fff;font-weight:700;border-color:#F4C46B}
+.road div.done{color:#BFD6D2}
+.say{margin-top:28px;font:600 44px/1.18 "Segoe UI",sans-serif;letter-spacing:-.01em;color:#fff}
+.prog{position:absolute;left:70px;top:860px;width:520px;height:8px;border-radius:4px;background:#24504C}
+.prog i{display:block;height:100%;border-radius:4px;background:#F4C46B}
+.pic{position:absolute;left:640px;top:60px;width:1210px;height:813px;display:grid;place-items:center}
+.shot{position:relative;width:1210px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000c;background:#fff}
+.shot img{display:block;width:100%}
+.hl{position:absolute;border:6px solid #F4A81B;border-radius:12px;box-shadow:0 0 0 9999px #0007,0 0 24px #F4A81B}
+.sub{position:absolute;left:50%;bottom:44px;translate:-50% 0;width:max-content;max-width:1640px;background:#000000D9;color:#fff;font:500 40px/1.3 "Segoe UI",sans-serif;padding:14px 30px;border-radius:12px;text-align:center}
+/* drawn steps */
+.win{width:1000px;background:#fff;color:#1D2524;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px #000c;font:26px/1.4 "Segoe UI",sans-serif;position:relative}
+.bar{display:flex;align-items:center;gap:12px;background:#EEF1F0;padding:14px 20px;border-bottom:1px solid #D9DFDD;font-size:22px;color:#4A5553}
+.bar i{width:16px;height:16px;border-radius:50%;background:#CDD4D2}
+.url{flex:1;background:#fff;border:1px solid #D5DBD9;border-radius:8px;padding:6px 14px}
+.wb{padding:24px}
+.files div{display:flex;gap:16px;align-items:center;padding:11px 12px;border-bottom:1px solid #EEF1F0}
+.fi{width:24px;height:28px;border-radius:3px;background:#C9D1D9}.fi.d{width:28px;height:22px;background:#E8B84A}.fi.z{background:repeating-linear-gradient(#E8B84A 0 4px,#8B6A1E 4px 7px)}
+.hot{box-shadow:0 0 0 5px #F4A81B,0 0 26px #F4A81B;border-radius:8px;background:#FFF4DA}
+.gh{background:#1F883D;color:#fff;border-radius:8px;padding:8px 20px;font-weight:600}
+.menu{position:absolute;right:24px;top:150px;width:380px;background:#fff;border:1px solid #D0D7DE;border-radius:12px;box-shadow:0 16px 30px -10px #0006;padding:10px}
+.menu div{padding:12px 16px;border-radius:8px}
+.console{background:#0C0C0C;color:#CCC;font:24px/1.55 Consolas,monospace;padding:26px;white-space:pre-wrap;min-height:420px}
+.console b{color:#7EE787;font-weight:400}
+.desk{width:1100px;height:690px;border-radius:16px;background:radial-gradient(circle at 70% 30%,#3A8C84,#173A37 70%);position:relative;box-shadow:0 30px 60px -30px #000c}
+.icon{position:absolute;display:grid;justify-items:center;gap:8px;width:150px;color:#fff;font:24px "Segoe UI",sans-serif;text-shadow:0 2px 4px #000a;padding:12px;border-radius:10px}
+.icon img,.icon .gen{width:84px;height:84px}.icon .gen{background:#DDE5E3;border-radius:10px}
+.icon.hot{background:#ffffff22}
+.task{position:absolute;left:0;right:0;bottom:0;height:60px;background:#0B1615E6;border-radius:0 0 16px 16px;display:flex;justify-content:center;gap:18px;align-items:center}
+.task span{width:36px;height:36px;border-radius:8px;background:#5D7A76}.task img{width:40px;height:40px}
+.ctx{position:absolute;background:#fff;border:1px solid #CCC;border-radius:12px;box-shadow:0 16px 30px -10px #0007;padding:8px;width:300px;left:460px;top:110px}
+.ctx div{padding:10px 16px;border-radius:8px}
+.big{display:grid;justify-items:center;gap:30px;text-align:center}
+.big img{width:300px;height:300px}
+.big h1{margin:0;font:800 84px/1.05 "Segoe UI",sans-serif;letter-spacing:-.02em}
+.big p{margin:0;font:400 36px "Segoe UI",sans-serif;color:#BFD6D2}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:1120px}
+.feat div{background:#1A3F3C;border:1px solid #2C5652;border-radius:16px;padding:26px 30px;font:600 32px "Segoe UI",sans-serif}
+.feat small{display:block;font:400 24px "Segoe UI",sans-serif;color:#9FC0BB;margin-top:6px}
+</style></head>
+<body>
+<div class="side" id="side"></div>
+<div class="prog"><i id="prog"></i></div>
+<div class="pic" id="pic"></div>
+<div class="sub" id="sub"></div>
+<script src="cues.js"></script>
+<script>
+{
+const i = +(new URLSearchParams(location.search).get("i") || 0);
+const c = window.CUES[i];
+const IMG = "../../docs/img/";
+const esc = s => String(s).replace(/[&<>"]/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+const PICS = {
+  title: () => `<div class="big"><img src="${IMG}icon.png" alt=""><h1>BillBook</h1><p>GST billing for Windows · install and first bill</p></div>`,
+  features: () => `<div class="feat">${[["GST invoices","CGST + SGST or IGST, HSN, round-off"],["Payments","Paid, partial, unpaid at a glance"],["PDF and Excel","Any bill, or the whole register"],["Customers and items","Saved once, filled on every bill"],["Expenses","Rent, salaries, fuel and more"],["Private and offline","Your data stays on your PC"]].map(f=>`<div>${f[0]}<small>${f[1]}</small></div>`).join("")}</div>`,
+  github: () => `<div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">github.com/neha24-code/billingApp</div></div>
+    <div class="wb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b>billingApp</b><span class="gh ${c.n===6?"hot":""}" style="${c.n===6?"background:#1F883D":""}">&lt;&gt; Code ▾</span></div>
+    <div class="files">${["billbook","docs","tools","README.md","build_exe.bat","create_shortcut.bat","main.py","run.bat"].map((f,k)=>`<div><i class="fi ${k<3?"d":""}"></i>${f}</div>`).join("")}</div></div>
+    ${c.n===6?`<div class="menu"><div style="color:#57606A;font-size:20px">Clone with HTTPS</div><div>Open with GitHub Desktop</div><div class="hot"><b>Download ZIP</b></div></div>`:""}</div>`,
+  python: () => `<div class="win"><div class="bar"><i></i><i></i><i></i>Python 3.12 (64-bit) Setup</div><div class="wb" style="display:grid;gap:22px">
+    <div style="font:600 38px 'Segoe UI'">Install Python 3.12</div>
+    <div style="padding:18px;border:1px solid #D5DBD9;border-radius:10px" class="${c.n===8?"hot":""}"><b>Install Now</b><br><span style="color:#667">Includes IDLE, pip and documentation</span></div>
+    <div>☑ Use admin privileges when installing py.exe</div>
+    <div class="${c.n===8?"hot":""}" style="padding:12px">☑ <b>Add python.exe to PATH</b></div></div></div>`,
+  unzip: () => `<div class="win"><div class="bar"><i></i><i></i><i></i>Downloads</div><div class="wb files" style="min-height:420px">
+    <div class="hot"><i class="fi z"></i><b>billingApp-main.zip</b></div><div><i class="fi"></i>invoice-scan.pdf</div><div><i class="fi"></i>photo.jpg</div></div>
+    <div class="ctx" style="top:${c.n===9?110:150}px">${c.n===9?`<div>Open</div><div class="hot"><b>Extract All…</b></div><div>Properties</div>`:`<div style="font-size:22px;color:#555">Extract to</div><div class="hot"><b>Documents\\billingApp</b></div>`}</div></div>`,
+  build: () => c.n===13 ? `<div class="win" style="width:900px;background:#0063B1;color:#fff"><div class="wb" style="padding:50px">
+    <div style="font:300 52px 'Segoe UI'">Windows protected your PC</div><p style="margin:24px 0">Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p>
+    <div class="hot" style="display:inline-block;padding:4px 10px;background:none;text-decoration:underline">More info</div>
+    <div style="text-align:right;margin-top:40px"><span class="hot" style="display:inline-block;background:none;border:2px solid #fff;padding:10px 28px;border-radius:4px">Run anyway</span></div></div></div>`
+    : `<div class="win"><div class="bar"><i></i><i></i><i></i>C:\\Windows\\System32\\cmd.exe</div><div class="console">Collecting pyinstaller
+Installing collected packages: … pyinstaller
+<b>Successfully installed pyinstaller</b>
+Building EXE from EXE-00.toc completed successfully.
+
+<b${c.n===12?' class="hot" style="color:#7EE787;background:none;padding:2px 6px"':''}>Done. Your app is at: …\\billingApp\\dist\\BillBook.exe</b>
+Press any key to continue . . .</div></div>`,
+  desktop: () => `<div class="desk"><div class="icon" style="left:3%;top:5%"><span class="gen"></span>Recycle Bin</div>
+    <div class="icon" style="left:3%;top:33%"><span class="gen"></span>This PC</div>
+    <div class="icon hot" style="left:19%;top:5%"><img src="${IMG}icon.png" alt="">BillBook</div>
+    <div class="task"><span></span><span></span><img src="${IMG}icon.png" alt=""><span></span></div></div>`
+};
+const ROAD = [["What it does",["What it does"]],["Download",["Step 1"]],["Install Python",["Step 2"]],["Unzip",["Step 3"]],["Build the app",["Step 4"]],["Desktop icon",["Step 5"]],["Your business",["Step 6","Items"]],["Make a bill",["Make a bill","The invoice"]],["Invoices and payments",["Invoices","Dashboard"]],["Back up",["Back up"]]];
+const cur = ROAD.findIndex(r => r[1].some(p => c.chip.startsWith(p)));
+document.getElementById("side").innerHTML =
+  `<div class="brand"><img src="${IMG}icon.png" alt="">BillBook guide</div><div class="chip">${esc(c.chip)}</div>` +
+  `<div class="road">${ROAD.map((r,k)=>`<div class="${k===cur?"on":k<cur?"done":""}">${r[0]}</div>`).join("")}</div>`;
+document.getElementById("prog").style.width = (c.n / c.total * 100) + "%";
+document.getElementById("sub").textContent = c.sub;
+const pic = document.getElementById("pic");
+if (c.pic.startsWith("img:")) {
+  pic.innerHTML = `<div class="shot"><img src="${IMG}${c.pic.slice(4)}" alt="">${c.hl ? `<div class="hl" style="left:${c.hl[0]}%;top:${c.hl[1]}%;width:${c.hl[2]}%;height:${c.hl[3]}%"></div>` : ""}</div>`;
+  if (c.pic === "img:printed_invoice.png") pic.querySelector(".shot").style.width = "880px";
+} else {
+  pic.innerHTML = PICS[c.pic]();
+}
+if (c.pic === "title") { document.getElementById("side").style.display = "none"; pic.style.left = "0"; pic.style.width = "1920px"; }
+}
+</script>
+</body></html>

@@ -4,3 +4,4 @@ build/
 dist/
 *.spec
 tools/video/cues.js
+tools/daily_push.log

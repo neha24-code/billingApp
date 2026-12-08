@@ -64,3 +64,11 @@ build_exe.bat        makes dist\BillBook.exe
 create_shortcut.bat  desktop + Start menu icon
 run.bat              start with Python, no console window
 ```
+
+## Daily backup of the code to GitHub
+
+A Windows scheduled task, **BillBook daily push**, runs `tools\daily_push.ps1` every day at 7 PM
+(or at the next start-up if the PC was off). It commits any changes in this folder and pushes them
+to https://github.com/neha24-code/billingApp. It logs to `tools\daily_push.log`. Turn it off in
+Task Scheduler, or with: `Unregister-ScheduledTask "BillBook daily push"`.
+Your invoice data (`Documents\BillBook`) is not in this folder and is never uploaded.
